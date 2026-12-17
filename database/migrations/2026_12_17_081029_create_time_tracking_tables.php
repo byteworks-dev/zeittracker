@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('color', 7)->default('#3b82f6');
             $table->timestamps();
         });
-    
+
         Schema::create('tasks', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
@@ -24,14 +24,14 @@ return new class extends Migration
             $table->timestamp('archived_at')->nullable();
             $table->timestamps();
         });
-    
+
         Schema::create('task_runs', function (Blueprint $table) {
             $table->id();
             $table->foreignId('task_id')->constrained()->cascadeOnDelete();
             $table->string('status')->default('running');
             $table->timestamps();
         });
-    
+
         Schema::create('segments', function (Blueprint $table) {
             $table->id();
             $table->foreignId('task_run_id')->constrained()->cascadeOnDelete();

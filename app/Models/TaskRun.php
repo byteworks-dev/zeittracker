@@ -3,21 +3,25 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class TaskRun extends Model
 {
     protected $fillable = ['task_id', 'status'];
 
-    public function task()
+    /** @return BelongsTo<Task, $this> */
+    public function task(): BelongsTo
     {
         return $this->belongsTo(Task::class);
     }
-    
-    public function segments()
+
+    /** @return HasMany<Segment, $this> */
+    public function segments(): HasMany
     {
         return $this->hasMany(Segment::class);
     }
-    
+
     public function durationInSeconds(): int
     {
         return (int) $this->segments->sum(
