@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TaskRunController;
 use Illuminate\Support\Facades\Route;
@@ -16,6 +17,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('runs/{run}/pause', [TaskRunController::class, 'pause']);
     Route::patch('runs/{run}/resume', [TaskRunController::class, 'resume']);
     Route::patch('runs/{run}/finish', [TaskRunController::class, 'finish']);
+    Route::get('calendar', [CalendarController::class, 'index'])->name('calendar');
 });
 
 require __DIR__.'/settings.php';
