@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Task;
+use App\Models\TaskRun;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -15,6 +16,17 @@ class TaskController extends Controller
         return Inertia::render('tasks/index', [
             'tasks' => $request->user()->tasks()
                 ->whereNull('archived_at')->latest()->get(['id', 'title']),
+            'openRuns' => TaskRun::query()
+                ->whereIn('task_id', $request->user()->tasks()->select('id'))
+                ->where('status', '!=', 'done')
+                ->with('segments')
+                ->get()
+                ->map(fn (TaskRun $run) => [
+                    'id' => $run->id,
+                    'title' => $run->task()->value('title'),
+                    'status' => $run->status,
+                    'seconds' => $run->durationInSeconds(),
+                ]),
         ]);
     }
 
